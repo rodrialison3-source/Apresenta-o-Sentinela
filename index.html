@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Sentinela — Sistema Hospitalar | Apresentação Interativa Back-End</title>
   
   <!-- Tailwind CSS -->
@@ -19,7 +19,10 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
     body, html {
       margin: 0;
       padding: 0;
@@ -30,16 +33,28 @@
       font-family: 'Inter', sans-serif;
       user-select: none;
     }
+    .app-shell {
+      height: 100vh;
+      height: 100dvh;
+    }
     .font-pixel {
       font-family: 'Press Start 2P', monospace;
     }
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
+    /* Esconde barra de rolagem horizontal mantendo swipe fluido no celular */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
     /* Custom Scrollbar para o Dossiê */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
       background: #0f172a;
@@ -67,7 +82,7 @@
     const { useState, useEffect, useRef, useMemo } = React;
 
     // =========================================================================
-    // DADOS DOS SETORES, TELAS E LINHAS REAIS DO BACK-END (PDF SENTINELA)
+    // DADOS DOS SETORES, TELAS E LINHAS REAIS DO BACK-END (SENTINELA)
     // =========================================================================
     const TEAM_MEMBERS = [
       { name: "Alison R.", role: "Arquitetura & API REST" },
@@ -82,12 +97,12 @@
       {
         id: "login",
         step: "01",
-        shortTitle: "Login & Auth",
+        shortTitle: "Login",
         title: "Acesso ao Sistema & Autenticação",
         endpoint: "POST /login",
         file: "backend/server.js",
         roomId: "admin",
-        camTarget: { x: 420, y: 560, zoom: 2.15 },
+        camTarget: { x: 480, y: 540, zoom: 2.05 },
         badgeColor: "#3b82f6",
         summary: "Valida as credenciais corporativas enviadas pelo front-end comparando usuário e senha na coleção db.usuarios. Retorna o perfil de acesso do funcionário ou bloqueia com HTTP 401.",
         howItWorks: [
@@ -118,7 +133,7 @@
         endpoint: "POST /atendimento",
         file: "backend/server.js",
         roomId: "recepcao",
-        camTarget: { x: 240, y: 230, zoom: 2.25 },
+        camTarget: { x: 220, y: 200, zoom: 2.15 },
         badgeColor: "#0ea5e9",
         summary: "Registra a entrada do paciente no hospital, gera um ID único baseado em timestamp, define o status inicial como 'triagem' e persiste imediatamente no db.json.",
         howItWorks: [
@@ -152,7 +167,7 @@
         endpoint: "POST /triagem",
         file: "backend/server.js",
         roomId: "triagem",
-        camTarget: { x: 240, y: 540, zoom: 2.25 },
+        camTarget: { x: 200, y: 520, zoom: 2.15 },
         badgeColor: "#f59e0b",
         summary: "Analisa os sinais vitais coletados pela enfermagem e calcula automaticamente a cor de risco (Vermelho, Amarelo ou Verde) com base na temperatura corporal.",
         howItWorks: [
@@ -184,7 +199,7 @@
         endpoint: "POST /consulta",
         file: "backend/server.js",
         roomId: "medico",
-        camTarget: { x: 560, y: 240, zoom: 2.35 },
+        camTarget: { x: 565, y: 215, zoom: 2.25 },
         badgeColor: "#10b981",
         summary: "Exibe os pacientes triados com prioridade de risco, permite chamar ao consultório e grava o diagnóstico final e a medicação prescrita no prontuário.",
         howItWorks: [
@@ -217,7 +232,7 @@
         endpoint: "POST /tv/chamar & GET /tv/chamada",
         file: "backend/server.js + tv.html",
         roomId: "tv",
-        camTarget: { x: 860, y: 230, zoom: 2.25 },
+        camTarget: { x: 860, y: 200, zoom: 2.15 },
         badgeColor: "#6366f1",
         summary: "Sincroniza o telão da sala de espera com os guichês e consultórios. Mantém a chamada atual em destaque e um histórico rotativo das últimas 10 chamadas.",
         howItWorks: [
@@ -246,12 +261,12 @@
       {
         id: "backend",
         step: "06",
-        shortTitle: "Back-End & DB",
+        shortTitle: "Back-End",
         title: "Servidor Node/Express & Persistência JSON",
         endpoint: "readDB() & writeDB(data)",
         file: "backend/server.js + db.json",
         roomId: "backend",
-        camTarget: { x: 850, y: 540, zoom: 2.25 },
+        camTarget: { x: 850, y: 520, zoom: 2.15 },
         badgeColor: "#14b8a6",
         summary: "Núcleo do servidor construído com Node.js, Express e módulo nativo fs (File System). Garante que todos os dados sobrevivam a reinicializações sem depender de banco externo.",
         howItWorks: [
@@ -283,7 +298,7 @@
     // =========================================================================
     function SentinelaShield({ size = 38 }) {
       return (
-        <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
           <path d="M32 4L10 13V30C10 45.2 19.4 58.6 32 62C44.6 58.6 54 45.2 54 30V13L32 4Z" fill="#172b44" stroke="#0f1e30" strokeWidth="2"/>
           <path d="M32 9L15 16V30C15 42.3 22.4 53.2 32 56.3C41.6 53.2 49 42.3 49 30V16L32 9Z" fill="#1e3a5f"/>
           <path d="M27 18H37V27H46V35H37V44H27V35H18V27H27V18Z" fill="#38bdf8" fillOpacity="0.25"/>
@@ -293,10 +308,9 @@
     }
 
     // =========================================================================
-    // RÉPLICAS FIÉIS E INTERATIVAS DAS TELAS DO SISTEMA (BASEADAS NAS IMAGENS)
+    // RÉPLICAS FIÉIS E RESPONSIVAS DAS TELAS DO SISTEMA (DESKTOP + CELULAR)
     // =========================================================================
     function ScreenReplica({ sectorId, dbState, onRegisterPatient, onSaveTriagem, onSaveConsulta, onCallTV, onNotify }) {
-      // Estados locais dos formulários das réplicas
       const [loginUser, setLoginUser] = useState("admin");
       const [loginPass, setLoginPass] = useState("••••••");
       const [loginStatus, setLoginStatus] = useState(null);
@@ -321,19 +335,19 @@
       const [novoUsuarioLogin, setNovoUsuarioLogin] = useState("");
       const [novoUsuarioSetor, setNovoUsuarioSetor] = useState("Consultório Médico");
 
-      // 1. TELA DE LOGIN (Captura 110439)
+      // 1. TELA DE LOGIN
       if (sectorId === "login") {
         return (
-          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#edf2f8] text-slate-800 p-4 sm:p-5 flex flex-col items-center">
-            <div className="flex flex-col items-center mb-3">
-              <SentinelaShield size={40} />
-              <div className="font-extrabold text-base tracking-tight text-[#1e293b] mt-1">SENTINELA</div>
-              <div className="text-[9px] font-semibold tracking-[0.22em] text-[#475569] uppercase">SISTEMA HOSPITALAR</div>
+          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#edf2f8] text-slate-800 p-3.5 sm:p-5 flex flex-col items-center">
+            <div className="flex flex-col items-center mb-2.5">
+              <SentinelaShield size={36} />
+              <div className="font-extrabold text-sm sm:text-base tracking-tight text-[#1e293b] mt-1">SENTINELA</div>
+              <div className="text-[8.5px] sm:text-[9px] font-semibold tracking-[0.22em] text-[#475569] uppercase">SISTEMA HOSPITALAR</div>
             </div>
 
-            <div className="w-full max-w-[320px] bg-white rounded-xl p-4 shadow-sm border border-slate-200/80">
-              <div className="text-sm font-bold text-slate-800">Acesso ao sistema</div>
-              <div className="text-[11px] text-slate-500 mb-3">Credenciais corporativas do hospital.</div>
+            <div className="w-full max-w-[320px] bg-white rounded-xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80">
+              <div className="text-xs sm:text-sm font-bold text-slate-800">Acesso ao sistema</div>
+              <div className="text-[10.5px] sm:text-[11px] text-slate-500 mb-2.5">Credenciais corporativas do hospital.</div>
 
               <label className="block text-[9px] font-bold text-slate-600 uppercase mb-1">USUÁRIO</label>
               <input
@@ -341,7 +355,7 @@
                 value={loginUser}
                 onChange={(e) => setLoginUser(e.target.value)}
                 placeholder="Seu usuário"
-                className="w-full text-xs px-2.5 py-1.5 rounded-md border border-slate-200 bg-white focus:outline-none focus:border-[#3b66df] mb-2.5"
+                className="w-full text-xs px-2.5 py-2 rounded-md border border-slate-200 bg-white focus:outline-none focus:border-[#3b66df] mb-2"
               />
 
               <label className="block text-[9px] font-bold text-slate-600 uppercase mb-1">SENHA</label>
@@ -350,7 +364,7 @@
                 value={loginPass}
                 onChange={(e) => setLoginPass(e.target.value)}
                 placeholder="Sua senha"
-                className="w-full text-xs px-2.5 py-1.5 rounded-md border border-slate-200 bg-white focus:outline-none focus:border-[#3b66df] mb-1"
+                className="w-full text-xs px-2.5 py-2 rounded-md border border-slate-200 bg-white focus:outline-none focus:border-[#3b66df] mb-1"
               />
 
               <div className="text-right mb-2.5">
@@ -359,10 +373,10 @@
 
               <button
                 onClick={() => {
-                  setLoginStatus("200 OK — Token e perfil validados via POST /login");
+                  setLoginStatus("200 OK — Perfil validado via POST /login");
                   onNotify("admin", "POST /login → 200 OK");
                 }}
-                className="w-full py-2 rounded-md bg-[#3b66df] hover:bg-[#2f55c7] text-white text-xs font-semibold transition cursor-pointer shadow-sm"
+                className="w-full py-2 rounded-md bg-[#3b66df] hover:bg-[#2f55c7] active:scale-[0.99] text-white text-xs font-semibold transition cursor-pointer shadow-sm"
               >
                 Entrar
               </button>
@@ -374,41 +388,36 @@
               )}
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3 mt-3 text-[9px] text-slate-500">
+            <div className="flex flex-wrap justify-center gap-2.5 mt-2.5 text-[9px] text-slate-500">
               <span>🕒 Operação 24×7</span>
               <span>➕ Segurança clínica</span>
-              <span>🛡️ Trilha de auditoria</span>
+              <span>🛡️ Auditoria</span>
             </div>
           </div>
         );
       }
 
-      // 2. TELA RECEPÇÃO & ATENDIMENTO (Captura 110642)
+      // 2. TELA RECEPÇÃO & ATENDIMENTO
       if (sectorId === "recepcao") {
         return (
-          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3.5">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-200/80">
+          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3 sm:p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-200/80">
               <div className="flex items-center gap-2">
-                <SentinelaShield size={28} />
+                <SentinelaShield size={26} />
                 <div>
-                  <div className="text-xs font-extrabold text-slate-800 flex items-center gap-1">
-                    📋 Recepção & Atendimento
-                  </div>
-                  <div className="text-[9px] text-slate-500">Entrada e cadastro de pacientes para triagem</div>
+                  <div className="text-xs font-extrabold text-slate-800">📋 Recepção & Atendimento</div>
+                  <div className="text-[9px] text-slate-500">Cadastro e encaminhamento à triagem</div>
                 </div>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-[9px] px-2 py-1 rounded bg-white border border-slate-200 font-semibold text-slate-700">🖥️ Abrir Tela da TV</span>
+                <span className="text-[9px] px-2 py-1 rounded bg-white border border-slate-200 font-semibold text-slate-700">🖥️ Tela TV</span>
                 <span className="text-[9px] px-2 py-1 rounded bg-rose-50 border border-rose-200 font-semibold text-rose-600">Sair</span>
               </div>
             </div>
 
-            {/* Grid 2 Colunas igual à captura */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {/* Esquerda: Dados do Paciente */}
               <div className="bg-white rounded-lg p-2.5 border border-slate-200/80 shadow-xs">
-                <div className="text-[11px] font-bold text-slate-800 mb-2">👤 Dados do Paciente</div>
+                <div className="text-[11px] font-bold text-slate-800 mb-1.5">👤 Dados do Paciente</div>
                 
                 <label className="block text-[9px] font-semibold text-slate-600 mb-0.5">Nome Completo</label>
                 <input
@@ -416,7 +425,7 @@
                   value={pacNome}
                   onChange={(e) => setPacNome(e.target.value)}
                   placeholder="Digite o nome completo..."
-                  className="w-full text-[11px] px-2 py-1 rounded border border-slate-200 mb-1.5"
+                  className="w-full text-xs sm:text-[11px] px-2 py-1.5 sm:py-1 rounded border border-slate-200 mb-1.5"
                 />
 
                 <label className="block text-[9px] font-semibold text-slate-600 mb-0.5">CPF</label>
@@ -425,14 +434,14 @@
                   value={pacCpf}
                   onChange={(e) => setPacCpf(e.target.value)}
                   placeholder="000.000.000-00"
-                  className="w-full text-[11px] px-2 py-1 rounded border border-slate-200 mb-1.5"
+                  className="w-full text-xs sm:text-[11px] px-2 py-1.5 sm:py-1 rounded border border-slate-200 mb-1.5"
                 />
 
                 <label className="block text-[9px] font-semibold text-slate-600 mb-0.5">Tipo de Atendimento</label>
                 <select
                   value={pacTipo}
                   onChange={(e) => setPacTipo(e.target.value)}
-                  className="w-full text-[11px] px-2 py-1 rounded border border-slate-200 mb-2 bg-white"
+                  className="w-full text-xs sm:text-[11px] px-2 py-1.5 sm:py-1 rounded border border-slate-200 mb-2 bg-white"
                 >
                   <option value="Convênio">Convênio</option>
                   <option value="Particular">Particular</option>
@@ -447,33 +456,32 @@
                     setPacNome("");
                     setPacCpf("");
                   }}
-                  className="w-full py-1.5 rounded bg-[#3b66df] hover:bg-[#2f55c7] text-white text-[10px] font-semibold transition cursor-pointer"
+                  className="w-full py-2 sm:py-1.5 rounded bg-[#3b66df] hover:bg-[#2f55c7] text-white text-[10.5px] font-semibold transition cursor-pointer"
                 >
                   ✓ Cadastrar Paciente
                 </button>
               </div>
 
-              {/* Direita: Cadastrados Recentemente */}
               <div className="bg-white rounded-lg p-2.5 border border-slate-200/80 shadow-xs flex flex-col">
-                <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[11px] font-bold text-slate-800">🕒 Cadastrados Recentemente</span>
                   <span className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">↻ Atualizar</span>
                 </div>
 
-                <div className="space-y-1.5 overflow-y-auto max-h-[165px]">
+                <div className="space-y-1.5 overflow-y-auto max-h-[160px]">
                   {dbState.pacientes.map((p) => (
-                    <div key={p.id} className="p-2 rounded-md border border-slate-200/90 bg-slate-50/50 flex items-center justify-between gap-1">
-                      <div>
-                        <div className="text-[11px] font-bold text-slate-800 leading-tight">{p.nome}</div>
-                        <div className="text-[9px] text-slate-500 mt-0.5">
+                    <div key={p.id} className="p-2 rounded-md border border-slate-200/90 bg-slate-50/50 flex items-center justify-between gap-1.5">
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-bold text-slate-800 truncate">{p.nome}</div>
+                        <div className="text-[9px] text-slate-500 mt-0.5 truncate">
                           CPF: {p.cpf}{" "}
                           <span className="px-1.5 py-0.2 rounded-full bg-cyan-50 text-cyan-700 border border-cyan-200 font-medium">
                             {p.tipo}
                           </span>
                         </div>
                       </div>
-                      <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 whitespace-nowrap font-medium">
-                        ⏳ {p.status === "triagem" ? "Aguardando Triagem" : "Triado"}
+                      <span className="text-[8.5px] px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 shrink-0 font-medium">
+                        ⏳ {p.status === "triagem" ? "Triagem" : "Triado"}
                       </span>
                     </div>
                   ))}
@@ -484,27 +492,26 @@
         );
       }
 
-      // 3. TELA TRIAGEM HOSPITALAR (Captura 110657)
+      // 3. TELA TRIAGEM HOSPITALAR
       if (sectorId === "triagem") {
         return (
-          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3.5">
-            <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-200">
+          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3 sm:p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-200">
               <div className="flex items-center gap-2">
                 <SentinelaShield size={26} />
                 <div className="text-xs font-extrabold text-slate-800">SENTINELA — Triagem Hospitalar</div>
               </div>
-              <span className="text-[9px] px-2 py-1 rounded bg-white border border-slate-200 font-semibold text-slate-700">🖥️ Abrir Tela da TV</span>
+              <span className="text-[9px] px-2 py-1 rounded bg-white border border-slate-200 font-semibold text-slate-700">🖥️ Abrir TV</span>
             </div>
 
-            {/* Lista de Pacientes no Atendimento */}
             <div className="bg-white rounded-lg p-2.5 border border-slate-200 mb-2.5">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[10px] font-bold text-slate-800">Pacientes Cadastrados no Atendimento</span>
-                <span className="text-[8px] text-slate-400">Clique em "Chamar na TV" para guichê</span>
+                <span className="text-[10px] font-bold text-slate-800">Pacientes no Atendimento</span>
+                <span className="text-[8.5px] text-slate-400 hidden sm:inline">Clique em "Chamar na TV"</span>
               </div>
-              <div className="space-y-1.5 max-h-[95px] overflow-y-auto">
+              <div className="space-y-1.5 max-h-[105px] overflow-y-auto">
                 {dbState.pacientes.slice(0, 3).map((p) => (
-                  <div key={p.id} className="px-2.5 py-1.5 rounded border border-slate-200 flex items-center justify-between bg-slate-50/40">
+                  <div key={p.id} className="px-2.5 py-1.5 rounded border border-slate-200 flex flex-wrap items-center justify-between gap-1.5 bg-slate-50/40">
                     <div>
                       <div className="text-[10.5px] font-bold text-teal-800">{p.nome}</div>
                       <div className="text-[8.5px] text-slate-500">
@@ -512,7 +519,7 @@
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[8.5px] text-emerald-600 font-medium">● Aguardando triagem</span>
+                      <span className="text-[8.5px] text-emerald-600 font-medium">● Aguardando</span>
                       <button
                         onClick={() => {
                           setTriNome(p.nome);
@@ -520,7 +527,7 @@
                         }}
                         className="px-2 py-1 rounded bg-[#3b66df] hover:bg-[#2f55c7] text-white text-[9px] font-semibold cursor-pointer"
                       >
-                        🖥️ Chamar na TV
+                        🖥️ Chamar TV
                       </button>
                     </div>
                   </div>
@@ -528,21 +535,20 @@
               </div>
             </div>
 
-            {/* Formulário de Triagem */}
             <div className="bg-white rounded-lg p-2.5 border border-slate-200">
               <div className="text-[11px] font-bold text-center text-slate-800 mb-2">Formulário de Triagem</div>
-              <div className="grid grid-cols-2 gap-1.5 mb-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-1.5">
                 <input
                   type="text"
                   value={triNome}
                   onChange={(e) => setTriNome(e.target.value)}
                   placeholder="Nome do paciente"
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200"
                 />
                 <select
                   value={triSintoma}
                   onChange={(e) => setTriSintoma(e.target.value)}
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200 bg-white"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200 bg-white"
                 >
                   <option value="febre">Sintoma: Febre Alta</option>
                   <option value="dor_leve">Sintoma: Dor Leve</option>
@@ -554,14 +560,14 @@
                   value={triTemp}
                   onChange={(e) => setTriTemp(e.target.value)}
                   placeholder="Temperatura (°C)"
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200"
                 />
                 <input
                   type="text"
                   value={triAlergia}
                   onChange={(e) => setTriAlergia(e.target.value)}
                   placeholder="Alergias"
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200"
                 />
               </div>
               <input
@@ -569,11 +575,11 @@
                 value={triObs}
                 onChange={(e) => setTriObs(e.target.value)}
                 placeholder="Observações clínicas..."
-                className="w-full text-[10px] px-2 py-1 rounded border border-slate-200 mb-2"
+                className="w-full text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200 mb-2"
               />
               <button
                 onClick={() => onSaveTriagem({ nome: triNome, sintoma: triSintoma, temperatura: parseFloat(triTemp) || 37.0, alergia: triAlergia, observacao: triObs })}
-                className="w-full py-1.5 rounded bg-[#3b66df] hover:bg-[#2f55c7] text-white text-[10px] font-semibold cursor-pointer"
+                className="w-full py-2 sm:py-1.5 rounded bg-[#3b66df] hover:bg-[#2f55c7] text-white text-[10.5px] font-semibold cursor-pointer"
               >
                 Salvar Triagem (Classificar Risco)
               </button>
@@ -582,91 +588,87 @@
         );
       }
 
-      // 4. TELA PAINEL MÉDICO (Captura 110521)
+      // 4. TELA PAINEL MÉDICO
       if (sectorId === "medico") {
         return (
-          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3.5">
-            <div className="flex items-center justify-between mb-2">
+          <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3 sm:p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2">
                 <SentinelaShield size={26} />
                 <div className="text-xs font-extrabold text-slate-800">SENTINELA — Painel Médico</div>
               </div>
-              <span className="text-[9px] px-2 py-1 rounded bg-white border border-slate-200 font-semibold text-slate-700">🖥️ Abrir Tela da TV</span>
+              <span className="text-[9px] px-2 py-1 rounded bg-white border border-slate-200 font-semibold text-slate-700">🖥️ Abrir TV</span>
             </div>
 
-            {/* Barra Meu Consultório */}
             <div className="bg-white rounded-lg px-2.5 py-1.5 border border-slate-200 mb-2.5 flex items-center gap-2">
               <span className="text-[10px] font-bold text-slate-700">Meu Consultório:</span>
               <input
                 type="text"
                 value={consultorioNum}
                 onChange={(e) => setConsultorioNum(e.target.value)}
-                className="w-9 text-center text-[10px] font-bold py-0.5 rounded border border-slate-300"
+                className="w-10 text-center text-xs sm:text-[10px] font-bold py-0.5 rounded border border-slate-300"
               />
-              <span className="text-[8.5px] text-slate-400">Exibido na TV ao chamar o paciente.</span>
+              <span className="text-[8.5px] text-slate-400 truncate">Exibido na TV ao chamar</span>
             </div>
 
-            {/* Cards lado a lado igual à captura (Ana Maria Silva & João Pedro Souza) */}
-            <div className="grid grid-cols-2 gap-2 mb-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
               {dbState.triagens.slice(0, 2).map((t) => (
                 <div key={t.id} className="bg-white rounded-lg p-2.5 border border-slate-200 shadow-xs">
-                  <div className="text-[11px] font-bold text-slate-900 mb-1">{t.nome}</div>
-                  <div className="text-[9px] space-y-0.5 text-slate-600 mb-2">
-                    <div><strong className="text-teal-800">Sintoma:</strong> {t.sintoma}</div>
-                    <div><strong className="text-teal-800">Temperatura:</strong> {t.temperatura}°C</div>
-                    <div>
-                      <span className={`inline-block px-1.5 py-0.2 rounded text-[8.5px] font-bold uppercase ${
-                        t.risco === "vermelho" ? "bg-rose-100 text-rose-700" :
-                        t.risco === "amarelo" ? "bg-amber-100 text-amber-700" :
-                        "bg-emerald-100 text-emerald-700"
-                      }`}>
-                        {t.risco}
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between mb-1">
+                    <div className="text-[11px] font-bold text-slate-900">{t.nome}</div>
+                    <span className={`px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase ${
+                      t.risco === "vermelho" ? "bg-rose-100 text-rose-700" :
+                      t.risco === "amarelo" ? "bg-amber-100 text-amber-700" :
+                      "bg-emerald-100 text-emerald-700"
+                    }`}>
+                      {t.risco}
+                    </span>
+                  </div>
+                  <div className="text-[9.5px] space-y-0.5 text-slate-600 mb-2">
+                    <div><strong className="text-teal-800">Sintoma:</strong> {t.sintoma} • <strong>Temp:</strong> {t.temperatura}°C</div>
                     <div><strong className="text-teal-800">Alergia:</strong> {t.alergia || "Nenhuma"}</div>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => setMedPac(t.nome)}
-                      className="px-2 py-1 rounded bg-[#3b66df] text-white text-[9px] font-semibold cursor-pointer"
+                      className="flex-1 py-1.5 sm:py-1 rounded bg-[#3b66df] text-white text-[9.5px] font-semibold cursor-pointer"
                     >
                       Atender
                     </button>
                     <button
                       onClick={() => onCallTV({ localTipo: "CONSULTÓRIO", localNumero: consultorioNum, paciente: t.nome })}
-                      className="px-2 py-1 rounded bg-slate-100 border border-slate-200 text-slate-700 text-[9px] font-semibold cursor-pointer hover:bg-slate-200"
+                      className="flex-1 py-1.5 sm:py-1 rounded bg-slate-100 border border-slate-200 text-slate-700 text-[9.5px] font-semibold cursor-pointer hover:bg-slate-200"
                     >
-                      🖥️ Chamar na TV
+                      🖥️ Chamar TV
                     </button>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Formulário de Consulta */}
             <div className="bg-white rounded-lg p-2.5 border border-slate-200">
               <div className="text-[10.5px] font-bold text-slate-800 mb-1.5">Consulta</div>
-              <div className="grid grid-cols-2 gap-1.5 mb-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-1.5">
                 <input
                   type="text"
                   value={medPac}
                   onChange={(e) => setMedPac(e.target.value)}
                   placeholder="Paciente"
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200"
                 />
                 <input
                   type="text"
                   value={medDiag}
                   onChange={(e) => setMedDiag(e.target.value)}
                   placeholder="Diagnóstico clínico"
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-1.5 mb-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">
                 <select
                   value={medRemedio}
                   onChange={(e) => setMedRemedio(e.target.value)}
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200 bg-white"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200 bg-white"
                 >
                   <option value="Dipirona 500mg">Dipirona 500mg</option>
                   <option value="Paracetamol 750mg">Paracetamol 750mg</option>
@@ -678,7 +680,7 @@
                   value={medObs}
                   onChange={(e) => setMedObs(e.target.value)}
                   placeholder="Observações"
-                  className="text-[10px] px-2 py-1 rounded border border-slate-200"
+                  className="text-xs sm:text-[10px] px-2 py-1.5 sm:py-1 rounded border border-slate-200"
                 />
               </div>
               <button
@@ -687,33 +689,32 @@
                   setMedDiag("");
                   setMedObs("");
                 }}
-                className="px-3.5 py-1 rounded bg-[#3b66df] hover:bg-[#2f55c7] text-white text-[10px] font-semibold cursor-pointer"
+                className="w-full sm:w-auto px-4 py-1.5 sm:py-1 rounded bg-[#3b66df] hover:bg-[#2f55c7] text-white text-[10.5px] font-semibold cursor-pointer"
               >
-                Salvar
+                Salvar Consulta
               </button>
             </div>
           </div>
         );
       }
 
-      // 5. TELA PAINEL DE CHAMADAS TV (Captura 110545 - Dark Navy TV Screen)
+      // 5. TELA PAINEL DE CHAMADAS TV
       if (sectorId === "tv") {
         const atual = dbState.tv;
         return (
-          <div className="w-full rounded-xl overflow-hidden border border-slate-700 shadow-xl bg-[#0b192c] text-white p-3.5">
-            <div className="grid grid-cols-12 gap-2.5">
-              {/* Coluna Esquerda: Local + Últimas Chamadas */}
-              <div className="col-span-5 flex flex-col gap-2.5">
-                <div className="bg-[#12263f] border border-[#1e3a5f] rounded-lg p-3 text-center">
+          <div className="w-full rounded-xl overflow-hidden border border-slate-700 shadow-xl bg-[#0b192c] text-white p-3 sm:p-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div className="sm:col-span-5 flex flex-row sm:flex-col gap-2">
+                <div className="bg-[#12263f] border border-[#1e3a5f] rounded-lg p-2.5 sm:p-3 text-center flex-1 sm:flex-none flex flex-col justify-center">
                   <div className="text-[9px] font-bold tracking-widest text-sky-300 uppercase">{atual.localTipo}</div>
-                  <div className="text-3xl font-extrabold text-white mt-0.5 tracking-tight">{atual.localNumero}</div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-white mt-0.5 tracking-tight">{atual.localNumero}</div>
                 </div>
 
                 <div className="bg-[#12263f] border border-[#1e3a5f] rounded-lg p-2.5 flex-1">
-                  <div className="text-[8.5px] font-bold tracking-wider text-sky-300 uppercase mb-1.5">ÚLTIMAS CHAMADAS</div>
+                  <div className="text-[8.5px] font-bold tracking-wider text-sky-300 uppercase mb-1">ÚLTIMAS CHAMADAS</div>
                   <div className="space-y-1">
-                    {dbState.historicoTV.slice(0, 4).map((item, idx) => (
-                      <div key={item.id + "-" + idx} className="text-[8.5px] text-slate-200 border-b border-slate-700/60 pb-1 truncate">
+                    {dbState.historicoTV.slice(0, 3).map((item, idx) => (
+                      <div key={item.id + "-" + idx} className="text-[8.5px] text-slate-200 border-b border-slate-700/60 pb-0.5 truncate">
                         <span className="text-sky-400 font-semibold">
                           {item.localTipo === "CONSULTÓRIO" ? "CONS." : "GUIC."} {item.localNumero}
                         </span>{" "}
@@ -724,21 +725,20 @@
                 </div>
               </div>
 
-              {/* Coluna Direita: Paciente em Destaque + Rodapé Marca */}
-              <div className="col-span-7 flex flex-col gap-2.5">
-                <div className="bg-[#12263f] border border-[#1e3a5f] rounded-lg p-4 flex-1 flex flex-col items-center justify-center text-center tv-flash">
+              <div className="sm:col-span-7 flex flex-col gap-2">
+                <div className="bg-[#12263f] border border-[#1e3a5f] rounded-lg p-3.5 sm:p-4 flex-1 flex flex-col items-center justify-center text-center tv-flash">
                   <div className="text-[9px] font-bold tracking-widest text-sky-300 uppercase mb-1">PACIENTE</div>
-                  <div className="text-lg sm:text-xl font-extrabold text-white leading-snug">{atual.paciente}</div>
+                  <div className="text-base sm:text-xl font-extrabold text-white leading-snug">{atual.paciente}</div>
                   <button
                     onClick={() => onCallTV({ localTipo: "CONSULTÓRIO", localNumero: "01", paciente: "Carlos Eduardo Santos" })}
-                    className="mt-3 px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[9px] font-semibold cursor-pointer"
+                    className="mt-2.5 px-3 py-1.5 rounded bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[9.5px] font-semibold cursor-pointer"
                   >
-                    🔔 Simular Nova Chamada (POST /tv/chamar)
+                    🔔 Simular Chamada (POST /tv/chamar)
                   </button>
                 </div>
 
-                <div className="bg-[#12263f] border border-[#1e3a5f] rounded-lg py-2 px-3 flex items-center justify-center gap-2">
-                  <SentinelaShield size={22} />
+                <div className="bg-[#12263f] border border-[#1e3a5f] rounded-lg py-1.5 px-3 flex items-center justify-center gap-2">
+                  <SentinelaShield size={20} />
                   <div>
                     <div className="text-[7px] tracking-widest text-slate-400 uppercase">SISTEMA HOSPITALAR</div>
                     <div className="text-xs font-extrabold tracking-wide text-white leading-none">SENTINELA</div>
@@ -750,15 +750,15 @@
         );
       }
 
-      // 6. TELA PAINEL ADMINISTRATIVO / BACK-END DB (Captura 110626)
+      // 6. TELA PAINEL ADMINISTRATIVO / BACK-END DB
       return (
-        <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3.5">
-          <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-200">
+        <div className="w-full rounded-xl overflow-hidden border border-slate-300 shadow-lg bg-[#f4f7fb] text-slate-800 p-3 sm:p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 pb-1.5 border-b border-slate-200">
             <div className="flex items-center gap-2">
               <SentinelaShield size={24} />
               <div>
                 <div className="text-[11px] font-extrabold text-slate-800">SENTINELA — Painel Administrativo</div>
-                <div className="text-[8.5px] text-slate-500">Gestão Centralizada de Acessos e Setores (db.usuarios)</div>
+                <div className="text-[8.5px] text-slate-500">Gestão Centralizada de Acessos (db.usuarios)</div>
               </div>
             </div>
             <span className="text-[8.5px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono-code font-bold">
@@ -766,37 +766,35 @@
             </span>
           </div>
 
-          {/* Acesso Rápido */}
           <div className="bg-white rounded-lg p-2 border border-slate-200 mb-2 flex flex-wrap gap-1">
-            {["Recepção", "Triagem", "Consultório Médico", "Farmácia", "Painel TV"].map((s) => (
+            {["Recepção", "Triagem", "Consultório", "Farmácia", "Painel TV"].map((s) => (
               <span key={s} className="text-[8.5px] px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 font-medium">
                 {s}
               </span>
             ))}
           </div>
 
-          <div className="grid grid-cols-12 gap-2">
-            {/* Novo Acesso */}
-            <div className="col-span-5 bg-white rounded-lg p-2 border border-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div className="sm:col-span-5 bg-white rounded-lg p-2 border border-slate-200">
               <div className="text-[9.5px] font-bold text-slate-800 mb-1.5">+ Novo Acesso</div>
               <input
                 type="text"
                 value={novoUsuarioNome}
                 onChange={(e) => setNovoUsuarioNome(e.target.value)}
                 placeholder="Nome (Ex: Dr. Roberto)"
-                className="w-full text-[9px] px-1.5 py-1 rounded border border-slate-200 mb-1"
+                className="w-full text-xs sm:text-[9px] px-2 py-1 rounded border border-slate-200 mb-1"
               />
               <input
                 type="text"
                 value={novoUsuarioLogin}
                 onChange={(e) => setNovoUsuarioLogin(e.target.value)}
                 placeholder="Login (ex: roberto)"
-                className="w-full text-[9px] px-1.5 py-1 rounded border border-slate-200 mb-1"
+                className="w-full text-xs sm:text-[9px] px-2 py-1 rounded border border-slate-200 mb-1"
               />
               <select
                 value={novoUsuarioSetor}
                 onChange={(e) => setNovoUsuarioSetor(e.target.value)}
-                className="w-full text-[9px] px-1.5 py-1 rounded border border-slate-200 mb-1.5 bg-white"
+                className="w-full text-xs sm:text-[9px] px-2 py-1 rounded border border-slate-200 mb-1.5 bg-white"
               >
                 <option>Consultório Médico</option>
                 <option>Recepção / Atendimento</option>
@@ -808,23 +806,22 @@
                   setNovoUsuarioNome("");
                   setNovoUsuarioLogin("");
                 }}
-                className="w-full py-1 rounded bg-[#3b66df] text-white text-[9px] font-semibold cursor-pointer"
+                className="w-full py-1.5 sm:py-1 rounded bg-[#3b66df] text-white text-[9.5px] font-semibold cursor-pointer"
               >
                 Cadastrar Usuário
               </button>
             </div>
 
-            {/* Lista de Usuários */}
-            <div className="col-span-7 bg-white rounded-lg p-2 border border-slate-200">
+            <div className="sm:col-span-7 bg-white rounded-lg p-2 border border-slate-200">
               <div className="text-[9.5px] font-bold text-slate-800 mb-1">Usuários Cadastrados</div>
-              <div className="space-y-1 max-h-[120px] overflow-y-auto">
+              <div className="space-y-1 max-h-[125px] overflow-y-auto">
                 {dbState.usuarios.map((u, i) => (
-                  <div key={i} className="flex items-center justify-between text-[8.5px] py-1 px-1.5 rounded bg-slate-50 border border-slate-100">
-                    <div>
-                      <div className="font-bold text-slate-800">{u.nome}</div>
+                  <div key={i} className="flex items-center justify-between text-[8.5px] py-1 px-1.5 rounded bg-slate-50 border border-slate-100 gap-1">
+                    <div className="min-w-0">
+                      <div className="font-bold text-slate-800 truncate">{u.nome}</div>
                       <div className="text-slate-400">@{u.usuario}</div>
                     </div>
-                    <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">
+                    <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium shrink-0">
                       {u.setor}
                     </span>
                   </div>
@@ -837,16 +834,16 @@
     }
 
     // =========================================================================
-    // CANVAS 2.5D PIXEL-ART HOSPITAL + TECH STUDIO (ESTILO DA IMAGEM ENVIADA)
+    // CANVAS 2.5D PIXEL-ART HOSPITAL + TECH STUDIO (COM SUPORTE TOUCH MOBILE)
     // =========================================================================
     function HospitalPixelWorld({ activeSector, onSelectRoom, packets, lastEventBadge }) {
       const canvasRef = useRef(null);
-      const cameraRef = useRef({ x: 540, y: 390, zoom: 1.15, targetX: 540, targetY: 390, targetZoom: 1.15 });
+      const cameraRef = useRef({ x: 540, y: 390, zoom: 1.0, targetX: 540, targetY: 390, targetZoom: 1.0 });
       const dragRef = useRef({ isDragging: false, startX: 0, startY: 0, moved: false });
+      const pinchRef = useRef({ active: false, lastDist: 0 });
       const [isCloseUp, setIsCloseUp] = useState(true);
       const [hoveredRoom, setHoveredRoom] = useState(null);
 
-      // Definição das salas do Hospital + Estúdio Back-End (estilo Gather / Pixel RPG 2.5D)
       const rooms = useMemo(() => [
         {
           id: "recepcao",
@@ -871,7 +868,7 @@
         {
           id: "tv",
           sectorIndex: 4,
-          label: "Sala de Espera & Painel TV",
+          label: "Sala de Espera & TV",
           tag: "GET /tv/chamada",
           x: 720, y: 60, w: 320, h: 290,
           floorType: "checkered",
@@ -894,7 +891,7 @@
           label: "Administração & Login",
           tag: "POST /login",
           x: 370, y: 390, w: 310, h: 300,
-          floorType: "wood", // Piso de madeira idêntico à imagem de referência!
+          floorType: "wood",
           wallColor: "#451a03",
           accent: "#3b82f6"
         },
@@ -904,50 +901,48 @@
           label: "Back-End & Servidores",
           tag: "server.js + db.json",
           x: 690, y: 390, w: 350, h: 300,
-          floorType: "server", // Piso escuro azulado idêntico à sala DevOps da imagem!
+          floorType: "server",
           wallColor: "#0f172a",
           accent: "#14b8a6"
         }
       ], []);
 
-      // Atualiza câmera quando o setor muda ou alterna Close-Up / Visão Geral
+      // Calcula escala adaptativa para celular vs desktop
+      function getResponsiveZoom(baseZoom) {
+        const isMobile = window.innerWidth < 768;
+        return isMobile ? baseZoom * 0.62 : baseZoom;
+      }
+
       useEffect(() => {
         if (isCloseUp && activeSector && activeSector.camTarget) {
           cameraRef.current.targetX = activeSector.camTarget.x;
           cameraRef.current.targetY = activeSector.camTarget.y;
-          cameraRef.current.targetZoom = activeSector.camTarget.zoom;
+          cameraRef.current.targetZoom = getResponsiveZoom(activeSector.camTarget.zoom);
         } else {
           cameraRef.current.targetX = 550;
           cameraRef.current.targetY = 380;
-          cameraRef.current.targetZoom = 1.05;
+          cameraRef.current.targetZoom = window.innerWidth < 768 ? 0.42 : 0.98;
         }
       }, [activeSector, isCloseUp]);
 
-      // NPCs animados (Médicos, Enfermeiras, Recepcionistas, Devs Back-End, Pacientes)
       const npcsRef = useRef([
-        // Recepção
         { id: "rec1", name: "Recepção", roleColor: "#38bdf8", x: 175, y: 165, baseX: 175, baseY: 165, skin: "#f1c27d", hair: "#4a2c18", shirt: "#0284c7", pants: "#1e293b", type: "desk", phase: 0 },
         { id: "rec2", name: "Atendente", roleColor: "#38bdf8", x: 265, y: 165, baseX: 265, baseY: 165, skin: "#8d5524", hair: "#111827", shirt: "#0284c7", pants: "#1e293b", type: "desk", phase: 1.5 },
         { id: "pac_rec", name: "Ana Maria", roleColor: "#e2e8f0", x: 185, y: 225, baseX: 185, baseY: 225, skin: "#ffdbac", hair: "#7c2d12", shirt: "#ec4899", pants: "#334155", type: "patient_talk", phase: 0.5 },
 
-        // Consultório Médico (Médico examinando paciente na maca!)
         { id: "doc1", name: "Dr. Médico", roleColor: "#34d399", x: 545, y: 215, baseX: 545, baseY: 215, skin: "#c68642", hair: "#1f2937", shirt: "#ffffff", pants: "#0f766e", isDoctor: true, type: "examine", phase: 0 },
         { id: "pac_doc", name: "João Pedro", roleColor: "#fde047", x: 590, y: 215, baseX: 590, baseY: 215, skin: "#f1c27d", hair: "#92400e", shirt: "#3b82f6", pants: "#1e293b", type: "seated_exam", phase: 0 },
 
-        // Triagem (Enfermeira medindo temperatura)
         { id: "enf1", name: "Triagem", roleColor: "#fbbf24", x: 175, y: 520, baseX: 175, baseY: 520, skin: "#ffdbac", hair: "#b45309", shirt: "#0d9488", pants: "#0f766e", type: "examine", phase: 1 },
         { id: "pac_tri", name: "Carlos E.", roleColor: "#fca5a5", x: 220, y: 520, baseX: 220, baseY: 520, skin: "#8d5524", hair: "#111827", shirt: "#f97316", pants: "#1e293b", type: "seated_exam", phase: 1 },
 
-        // Administração / Product Owner (igual à sala de madeira da imagem!)
         { id: "adm1", name: "Admin", roleColor: "#93c5fd", x: 450, y: 475, baseX: 450, baseY: 475, skin: "#ffdbac", hair: "#451a03", shirt: "#e2e8f0", pants: "#1e293b", type: "desk", phase: 0.7 },
         { id: "po1", name: "Product Owner", roleColor: "#fcd34d", x: 580, y: 580, baseX: 580, baseY: 580, skin: "#f1c27d", hair: "#9a3412", shirt: "#1e3a8a", pants: "#0f172a", type: "desk", phase: 2.1 },
 
-        // Back-End & DevOps (igual à sala escura da direita da imagem!)
         { id: "dev1", name: "Back-end", roleColor: "#2dd4bf", x: 775, y: 495, baseX: 775, baseY: 495, skin: "#6f4e37", hair: "#090d16", shirt: "#991b1b", pants: "#1e293b", type: "walk_room", minX: 740, maxX: 830, minY: 470, maxY: 560, phase: 0 },
         { id: "dev2", name: "DevOps", roleColor: "#5eead4", x: 895, y: 585, baseX: 895, baseY: 585, skin: "#f1c27d", hair: "#d97706", shirt: "#334155", pants: "#0f172a", type: "desk", phase: 1.2 },
         { id: "dev3", name: "API / DB", roleColor: "#5eead4", x: 965, y: 585, baseX: 965, baseY: 585, skin: "#ffdbac", hair: "#e2e8f0", shirt: "#475569", pants: "#1e293b", type: "desk", phase: 2.6 },
 
-        // Sala de Espera / TV + Pacientes caminhando no corredor
         { id: "wait1", name: "Paciente", roleColor: "#cbd5e1", x: 790, y: 245, baseX: 790, baseY: 245, skin: "#f1c27d", hair: "#78350f", shirt: "#8b5cf6", pants: "#1e293b", type: "sit", phase: 0 },
         { id: "wait2", name: "Paciente", roleColor: "#cbd5e1", x: 845, y: 245, baseX: 845, baseY: 245, skin: "#8d5524", hair: "#111827", shirt: "#10b981", pants: "#1e293b", type: "sit", phase: 0.4 },
         { id: "walk1", name: "Enfermagem", roleColor: "#67e8f9", x: 350, y: 370, baseX: 350, baseY: 370, skin: "#ffdbac", hair: "#1e293b", shirt: "#06b6d4", pants: "#0e7490", type: "corridor", dir: 1, phase: 0 },
@@ -959,15 +954,12 @@
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
         let animId;
-        let lastTime = performance.now();
 
-        // Função auxiliar para desenhar texto estilo RPG Pixel Art (como na imagem enviada!)
         function drawPixelTag(text, x, y, color = "#ffffff", scale = 1) {
           ctx.save();
-          ctx.font = `700 ${Math.max(9, 10 * scale)}px "Press Start 2P", monospace`;
+          ctx.font = `700 ${Math.max(8, 10 * scale)}px "Press Start 2P", monospace`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          // Contorno preto pixelado grosso
           ctx.lineWidth = 3.5;
           ctx.strokeStyle = "#090d16";
           ctx.strokeText(text, x, y);
@@ -976,40 +968,31 @@
           ctx.restore();
         }
 
-        // Desenha mobiliário estilo Pixel RPG 2.5D
         function drawDeskWithPC(x, y, hasMug = true, screenColor = "#38bdf8") {
-          // Sombra
           ctx.fillStyle = "rgba(0,0,0,0.28)";
           ctx.fillRect(x - 34, y + 14, 68, 8);
-          // Tampo da mesa de madeira
           ctx.fillStyle = "#854d27";
           ctx.fillRect(x - 34, y - 12, 68, 24);
           ctx.fillStyle = "#a16236";
           ctx.fillRect(x - 32, y - 10, 64, 14);
-          // Frente da mesa (profundidade 3D)
           ctx.fillStyle = "#5c3317";
           ctx.fillRect(x - 34, y + 6, 68, 12);
           ctx.strokeStyle = "#1c1917";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(x - 34, y - 12, 68, 30);
 
-          // Monitor Pixel Art
           ctx.fillStyle = "#1e293b";
           ctx.fillRect(x - 14, y - 28, 28, 20);
           ctx.strokeStyle = "#090d16";
           ctx.strokeRect(x - 14, y - 28, 28, 20);
-          // Tela ligada
           ctx.fillStyle = screenColor;
           ctx.fillRect(x - 11, y - 25, 22, 13);
-          // Linhas de código/UI na telinha
           ctx.fillStyle = "#ffffff";
           ctx.fillRect(x - 9, y - 22, 12, 2);
           ctx.fillRect(x - 9, y - 18, 16, 2);
-          // Base do monitor
           ctx.fillStyle = "#475569";
           ctx.fillRect(x - 4, y - 8, 8, 5);
 
-          // Caneca de café (igual à imagem!)
           if (hasMug) {
             ctx.fillStyle = "#f8fafc";
             ctx.fillRect(x + 19, y - 8, 7, 8);
@@ -1024,11 +1007,9 @@
           ctx.strokeStyle = "#090d16";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(x - 28, y - 26, 56, 36);
-          // Prateleiras
           ctx.fillStyle = "#291509";
           ctx.fillRect(x - 24, y - 21, 48, 11);
           ctx.fillRect(x - 24, y - 6, 48, 11);
-          // Livros coloridos
           const colors = ["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#e2e8f0", "#8b5cf6"];
           for (let i = 0; i < 7; i++) {
             ctx.fillStyle = colors[i % colors.length];
@@ -1039,12 +1020,10 @@
         }
 
         function drawPottedPlant(x, y) {
-          // Vaso
           ctx.fillStyle = "#d97706";
           ctx.fillRect(x - 9, y - 2, 18, 14);
           ctx.strokeStyle = "#090d16";
           ctx.strokeRect(x - 9, y - 2, 18, 14);
-          // Folhas pixeladas
           ctx.fillStyle = "#16a34a";
           ctx.beginPath();
           ctx.arc(x, y - 10, 11, 0, Math.PI * 2);
@@ -1057,22 +1036,17 @@
         }
 
         function drawMedicalBed(x, y, sheetColor = "#38bdf8") {
-          // Sombra
           ctx.fillStyle = "rgba(0,0,0,0.25)";
           ctx.fillRect(x - 22, y - 28, 44, 64);
-          // Estrutura metálica
           ctx.fillStyle = "#94a3b8";
           ctx.fillRect(x - 20, y - 32, 40, 62);
           ctx.strokeStyle = "#090d16";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(x - 20, y - 32, 40, 62);
-          // Colchão branco
           ctx.fillStyle = "#f8fafc";
           ctx.fillRect(x - 17, y - 28, 34, 54);
-          // Travesseiro
           ctx.fillStyle = "#e2e8f0";
           ctx.fillRect(x - 13, y - 25, 26, 11);
-          // Lençol clínico
           ctx.fillStyle = sheetColor;
           ctx.fillRect(x - 17, y - 6, 34, 32);
         }
@@ -1083,7 +1057,6 @@
           ctx.strokeStyle = "#334155";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(x - 20, y - 34, 40, 48);
-          // Lâminas do servidor com LEDs piscando
           for (let row = 0; row < 4; row++) {
             const ry = y - 28 + row * 10;
             ctx.fillStyle = "#1e293b";
@@ -1096,19 +1069,16 @@
           }
         }
 
-        // Desenha Personagem Pixel Art RPG (com animação de caminhada/exame)
         function drawPixelCharacter(npc, time) {
           const bob = Math.abs(Math.sin(time * 0.006 + npc.phase)) * (npc.type === "corridor" || npc.type === "walk_room" ? 3 : 1.2);
           const x = Math.round(npc.x);
           const y = Math.round(npc.y - bob);
 
-          // Sombra no chão
           ctx.fillStyle = "rgba(0,0,0,0.32)";
           ctx.beginPath();
           ctx.ellipse(x, npc.y + 15, 11, 5, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Pernas
           const legSwing = (npc.type === "corridor" || npc.type === "walk_room") ? Math.sin(time * 0.01 + npc.phase) * 3 : 0;
           ctx.fillStyle = npc.pants;
           ctx.fillRect(x - 7, y + 5 + legSwing, 6, 10);
@@ -1118,12 +1088,10 @@
           ctx.strokeRect(x - 7, y + 5 + legSwing, 6, 10);
           ctx.strokeRect(x + 1, y + 5 - legSwing, 6, 10);
 
-          // Corpo / Jaleco ou Uniforme
           ctx.fillStyle = npc.shirt;
           ctx.fillRect(x - 9, y - 8, 18, 14);
           ctx.strokeRect(x - 9, y - 8, 18, 14);
 
-          // Estetoscópio se for médico
           if (npc.isDoctor) {
             ctx.strokeStyle = "#0ea5e9";
             ctx.lineWidth = 1.8;
@@ -1132,7 +1100,6 @@
             ctx.stroke();
           }
 
-          // Braços (animados quando examinando paciente!)
           const armAction = npc.type === "examine" ? Math.sin(time * 0.008) * 3 : 0;
           ctx.fillStyle = npc.shirt;
           ctx.fillRect(x - 13, y - 7, 4, 11);
@@ -1141,23 +1108,19 @@
           ctx.strokeRect(x - 13, y - 7, 4, 11);
           ctx.strokeRect(x + 9, y - 7 - armAction, 4, 11);
 
-          // Cabeça Pixel Art
           ctx.fillStyle = npc.skin;
           ctx.fillRect(x - 8, y - 23, 16, 15);
           ctx.strokeRect(x - 8, y - 23, 16, 15);
 
-          // Cabelo
           ctx.fillStyle = npc.hair;
           ctx.fillRect(x - 9, y - 25, 18, 6);
           ctx.fillRect(x - 9, y - 23, 3, 9);
           ctx.fillRect(x + 6, y - 23, 3, 9);
 
-          // Olhos pixelados
           ctx.fillStyle = "#090d16";
           ctx.fillRect(x - 4, y - 15, 2, 3);
           ctx.fillRect(x + 3, y - 15, 2, 3);
 
-          // Ícone de coração/cruz flutuando quando médico/enfermeira examina paciente
           if (npc.type === "examine") {
             const pulseY = Math.sin(time * 0.007) * 3;
             ctx.fillStyle = "#10b981";
@@ -1172,28 +1135,21 @@
             ctx.stroke();
           }
 
-          // Tag RPG acima do personagem (exatamente como Front-end, Back-end, Product Owner na imagem!)
           drawPixelTag(npc.name, x, y - 34, npc.roleColor, 0.85);
         }
 
         function render(now) {
-          const dt = now - lastTime;
-          lastTime = now;
-
-          // Resize responsivo do canvas
           const rect = canvas.parentElement.getBoundingClientRect();
           if (canvas.width !== rect.width || canvas.height !== rect.height) {
             canvas.width = rect.width;
             canvas.height = rect.height;
           }
 
-          // Interpolação suave da câmera (Zoom Cinematográfico)
           const cam = cameraRef.current;
-          cam.x += (cam.targetX - cam.x) * 0.075;
-          cam.y += (cam.targetY - cam.y) * 0.075;
-          cam.zoom += (cam.targetZoom - cam.zoom) * 0.075;
+          cam.x += (cam.targetX - cam.x) * 0.08;
+          cam.y += (cam.targetY - cam.y) * 0.08;
+          cam.zoom += (cam.targetZoom - cam.zoom) * 0.08;
 
-          // Atualiza movimento dos NPCs
           npcsRef.current.forEach((npc) => {
             if (npc.type === "corridor") {
               npc.x += npc.dir * 0.55;
@@ -1206,8 +1162,6 @@
           });
 
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          // Fundo externo (gramado/calçada pixelada ao redor do complexo hospitalar)
           ctx.fillStyle = "#0d1726";
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1216,25 +1170,20 @@
           ctx.scale(cam.zoom, cam.zoom);
           ctx.translate(-cam.x, -cam.y);
 
-          // Base do complexo hospitalar + corredor central
           ctx.fillStyle = "#1e293b";
           ctx.fillRect(42, 42, 1016, 666);
           ctx.strokeStyle = "#475569";
           ctx.lineWidth = 4;
           ctx.strokeRect(42, 42, 1016, 666);
 
-          // Piso do corredor central horizontal
           ctx.fillStyle = "#cbd5e1";
           ctx.fillRect(60, 350, 980, 40);
 
-          // Desenha cada Sala
           rooms.forEach((room) => {
             const isActive = activeSector && activeSector.roomId === room.id;
             const isHovered = hoveredRoom === room.id;
 
-            // Piso texturizado por tipo de sala
             if (room.floorType === "wood") {
-              // Piso de madeira quente (igual à sala Front-end/Product Owner da imagem!)
               ctx.fillStyle = "#a47148";
               ctx.fillRect(room.x, room.y, room.w, room.h);
               ctx.fillStyle = "#8b5a2b";
@@ -1247,7 +1196,6 @@
                 }
               }
             } else if (room.floorType === "server") {
-              // Piso escuro azulado (igual à sala DevOps da imagem!)
               ctx.fillStyle = "#1e3a4c";
               ctx.fillRect(room.x, room.y, room.w, room.h);
               ctx.strokeStyle = "#162c3b";
@@ -1268,7 +1216,6 @@
                 }
               }
             } else {
-              // Checkered hospital floor
               ctx.fillStyle = "#f1f5f9";
               ctx.fillRect(room.x, room.y, room.w, room.h);
               ctx.fillStyle = "#e2e8f0";
@@ -1279,42 +1226,33 @@
               }
             }
 
-            // Paredes 2.5D com borda destacada quando ativa
             ctx.lineWidth = isActive ? 4 : isHovered ? 3 : 2.5;
             ctx.strokeStyle = isActive ? room.accent : isHovered ? "#ffffff" : "#0f172a";
             ctx.strokeRect(room.x, room.y, room.w, room.h);
 
-            // Parede superior 2.5D (dá profundidade igual à imagem enviada!)
             ctx.fillStyle = room.wallColor;
             ctx.fillRect(room.x, room.y, room.w, 26);
             ctx.fillStyle = room.accent;
             ctx.fillRect(room.x, room.y + 22, room.w, 4);
 
-            // Brilho sutil na sala selecionada
             if (isActive) {
               ctx.fillStyle = room.accent + "18";
               ctx.fillRect(room.x, room.y, room.w, room.h);
             }
           });
 
-          // =====================================================================
-          // MOBILIÁRIO DETALHADO EM CADA SALA
-          // =====================================================================
-          // 1. Recepção
+          // Mobiliário
           drawDeskWithPC(175, 145, true, "#38bdf8");
           drawDeskWithPC(265, 145, true, "#38bdf8");
           drawPottedPlant(92, 110);
           drawPottedPlant(368, 110);
           drawBookshelf(115, 290);
 
-          // 2. Consultório Médico 01
           drawDeskWithPC(475, 135, true, "#10b981");
           drawMedicalBed(605, 215, "#38bdf8");
           drawBookshelf(655, 115);
           drawPottedPlant(435, 315);
 
-          // 3. Sala de Espera & Painel TV
-          // TV Gigante na parede
           ctx.fillStyle = "#090d16";
           ctx.fillRect(820, 68, 120, 38);
           ctx.fillStyle = "#0f2942";
@@ -1325,7 +1263,7 @@
           ctx.fillText("TV AO VIVO • CONS 01", 880, 84);
           ctx.fillStyle = "#ffffff";
           ctx.fillText("CHAMANDO PACIENTE", 880, 96);
-          // Fileiras de cadeiras azuis
+
           for (let c = 0; c < 4; c++) {
             ctx.fillStyle = "#2563eb";
             ctx.fillRect(765 + c * 42, 240, 26, 22);
@@ -1334,19 +1272,16 @@
           }
           drawPottedPlant(995, 115);
 
-          // 4. Sala de Triagem
           drawDeskWithPC(135, 455, true, "#f59e0b");
           drawMedicalBed(235, 520, "#fbbf24");
           drawPottedPlant(92, 650);
 
-          // 5. Administração / Login (estilo sala de madeira da imagem enviada!)
           drawDeskWithPC(450, 455, true, "#60a5fa");
           drawDeskWithPC(580, 455, true, "#60a5fa");
           drawDeskWithPC(450, 565, false, "#60a5fa");
           drawDeskWithPC(580, 565, true, "#60a5fa");
           drawBookshelf(640, 655);
 
-          // 6. Back-End & Servidores (estilo sala escura + racks da imagem enviada!)
           drawServerRack(745, 445, now);
           drawServerRack(800, 445, now + 500);
           drawServerRack(855, 445, now + 1000);
@@ -1357,9 +1292,7 @@
           drawDeskWithPC(895, 565, true, "#14b8a6");
           drawDeskWithPC(965, 565, true, "#14b8a6");
 
-          // =====================================================================
-          // CABOS DE REDE E PACOTES DE DADOS VOANDO ATÉ O BACK-END
-          // =====================================================================
+          // Cabos e Pacotes
           const serverHub = { x: 800, y: 455 };
           const nodes = [
             { x: 220, y: 150, color: "#0ea5e9" },
@@ -1380,7 +1313,6 @@
             ctx.stroke();
             ctx.restore();
 
-            // Pacote contínuo pulsando
             const t = ((now * 0.00045 + idx * 0.22) % 1);
             const px = n.x + (serverHub.x - n.x) * t;
             const py = n.y + (serverHub.y - n.y) * t;
@@ -1390,7 +1322,6 @@
             ctx.fill();
           });
 
-          // Pacotes disparados por ações ao vivo do apresentador
           packets.forEach((pkt) => {
             const age = (now - pkt.createdAt) / 1400;
             if (age >= 0 && age <= 1) {
@@ -1404,11 +1335,9 @@
             }
           });
 
-          // Desenha todos os personagens ordenados por Y (profundidade 2.5D)
           const sortedNpcs = [...npcsRef.current].sort((a, b) => a.y - b.y);
           sortedNpcs.forEach((npc) => drawPixelCharacter(npc, now));
 
-          // Placas de identificação das salas no topo de cada ambiente
           rooms.forEach((room) => {
             drawPixelTag(room.label, room.x + room.w / 2, room.y + 13, "#ffffff", 0.85);
           });
@@ -1421,7 +1350,6 @@
         return () => cancelAnimationFrame(animId);
       }, [rooms, activeSector, hoveredRoom, packets]);
 
-      // Converte clique na tela para coordenada do mundo do hospital
       function screenToWorld(clientX, clientY) {
         const rect = canvasRef.current.getBoundingClientRect();
         const sx = clientX - rect.left;
@@ -1433,6 +1361,7 @@
         };
       }
 
+      // Mouse Handlers
       function handleMouseDown(e) {
         dragRef.current = { isDragging: true, startX: e.clientX, startY: e.clientY, moved: false };
       }
@@ -1470,8 +1399,70 @@
       function handleWheel(e) {
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.12 : 0.89;
-        const nextZoom = Math.min(3.2, Math.max(0.75, cameraRef.current.targetZoom * factor));
-        cameraRef.current.targetZoom = nextZoom;
+        cameraRef.current.targetZoom = Math.min(3.2, Math.max(0.38, cameraRef.current.targetZoom * factor));
+      }
+
+      // Touch Handlers (1 dedo = arrastar / tocar sala; 2 dedos = pinça zoom)
+      function getTouchDistance(t1, t2) {
+        return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+      }
+
+      function handleTouchStart(e) {
+        if (e.touches.length === 2) {
+          pinchRef.current = { active: true, lastDist: getTouchDistance(e.touches[0], e.touches[1]) };
+          dragRef.current.isDragging = false;
+        } else if (e.touches.length === 1) {
+          pinchRef.current.active = false;
+          dragRef.current = {
+            isDragging: true,
+            startX: e.touches[0].clientX,
+            startY: e.touches[0].clientY,
+            lastClientX: e.touches[0].clientX,
+            lastClientY: e.touches[0].clientY,
+            moved: false
+          };
+        }
+      }
+
+      function handleTouchMove(e) {
+        if (e.touches.length === 2 && pinchRef.current.active) {
+          const dist = getTouchDistance(e.touches[0], e.touches[1]);
+          if (pinchRef.current.lastDist > 0) {
+            const scale = dist / pinchRef.current.lastDist;
+            cameraRef.current.targetZoom = Math.min(3.2, Math.max(0.38, cameraRef.current.targetZoom * scale));
+            cameraRef.current.zoom = cameraRef.current.targetZoom;
+          }
+          pinchRef.current.lastDist = dist;
+          return;
+        }
+
+        if (e.touches.length === 1 && dragRef.current.isDragging) {
+          const t = e.touches[0];
+          const dx = t.clientX - dragRef.current.startX;
+          const dy = t.clientY - dragRef.current.startY;
+          if (Math.abs(dx) > 6 || Math.abs(dy) > 6) dragRef.current.moved = true;
+          cameraRef.current.targetX -= dx / cameraRef.current.zoom;
+          cameraRef.current.targetY -= dy / cameraRef.current.zoom;
+          cameraRef.current.x = cameraRef.current.targetX;
+          cameraRef.current.y = cameraRef.current.targetY;
+          dragRef.current.startX = t.clientX;
+          dragRef.current.startY = t.clientY;
+          dragRef.current.lastClientX = t.clientX;
+          dragRef.current.lastClientY = t.clientY;
+        }
+      }
+
+      function handleTouchEnd() {
+        if (dragRef.current.isDragging && !dragRef.current.moved) {
+          const wp = screenToWorld(dragRef.current.lastClientX, dragRef.current.lastClientY);
+          const found = rooms.find((r) => wp.x >= r.x && wp.x <= r.x + r.w && wp.y >= r.y && wp.y <= r.y + r.h);
+          if (found) {
+            setIsCloseUp(true);
+            onSelectRoom(found.sectorIndex);
+          }
+        }
+        dragRef.current.isDragging = false;
+        pinchRef.current.active = false;
       }
 
       return (
@@ -1482,64 +1473,64 @@
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onWheel={handleWheel}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            style={{ touchAction: "none" }}
             className="w-full h-full block cursor-grab active:cursor-grabbing"
           />
 
           {/* Toast de Evento Back-End em Tempo Real */}
           {lastEventBadge && (
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-teal-400/60 text-teal-300 px-3.5 py-1.5 rounded-full text-xs font-mono-code shadow-lg flex items-center gap-2 pointer-events-none">
-              <span className="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
-              {lastEventBadge}
+            <div className="absolute top-2.5 left-1/2 -translate-x-1/2 max-w-[92%] truncate bg-slate-900/95 border border-teal-400/60 text-teal-300 px-3 py-1 rounded-full text-[11px] font-mono-code shadow-lg flex items-center gap-2 pointer-events-none">
+              <span className="w-2 h-2 rounded-full bg-teal-400 animate-ping shrink-0"></span>
+              <span className="truncate">{lastEventBadge}</span>
             </div>
           )}
 
-          {/* Controles Flutuantes Discretos no Canto Inferior do Mapa */}
-          <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 bg-slate-900/90 backdrop-blur border border-slate-700/80 p-1.5 rounded-xl shadow-lg">
+          {/* Controles Flutuantes Compactos para Celular e Desktop */}
+          <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1 bg-slate-900/90 backdrop-blur border border-slate-700/80 p-1 rounded-xl shadow-lg">
             <button
               onClick={() => {
                 setIsCloseUp(true);
                 cameraRef.current.targetX = activeSector.camTarget.x;
                 cameraRef.current.targetY = activeSector.camTarget.y;
-                cameraRef.current.targetZoom = activeSector.camTarget.zoom;
+                cameraRef.current.targetZoom = getResponsiveZoom(activeSector.camTarget.zoom);
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
                 isCloseUp ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800"
               }`}
             >
-              🔍 Zoom na Cena
+              🔍 Cena
             </button>
             <button
               onClick={() => {
                 setIsCloseUp(false);
                 cameraRef.current.targetX = 550;
                 cameraRef.current.targetY = 380;
-                cameraRef.current.targetZoom = 1.02;
+                cameraRef.current.targetZoom = window.innerWidth < 768 ? 0.42 : 0.98;
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
                 !isCloseUp ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800"
               }`}
             >
-              🏥 Planta Geral
+              🏥 Geral
             </button>
             <div className="h-4 w-[1px] bg-slate-700 mx-0.5"></div>
             <button
               onClick={() => (cameraRef.current.targetZoom = Math.min(3.2, cameraRef.current.targetZoom + 0.25))}
-              className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold cursor-pointer"
+              className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
               title="Aumentar Zoom"
             >
               +
             </button>
             <button
-              onClick={() => (cameraRef.current.targetZoom = Math.max(0.75, cameraRef.current.targetZoom - 0.25))}
-              className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold cursor-pointer"
+              onClick={() => (cameraRef.current.targetZoom = Math.max(0.38, cameraRef.current.targetZoom - 0.25))}
+              className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
               title="Diminuir Zoom"
             >
               −
             </button>
-          </div>
-
-          <div className="hidden sm:block absolute bottom-3 right-3 bg-slate-900/80 border border-slate-700/70 px-2.5 py-1 rounded-lg text-[10px] text-slate-400">
-            Clique em qualquer sala para aproximar • Arraste para mover
           </div>
         </div>
       );
@@ -1550,14 +1541,15 @@
     // =========================================================================
     function App() {
       const [activeIndex, setActiveIndex] = useState(0);
-      const [dossierTab, setDossierTab] = useState("tela_codigo"); // "tela_codigo" | "db_json"
+      const [dossierTab, setDossierTab] = useState("tela_codigo");
       const [isTourPlaying, setIsTourPlaying] = useState(false);
       const [showTeamModal, setShowTeamModal] = useState(false);
       const [expandedScreenModal, setExpandedScreenModal] = useState(false);
+      const [mobileViewMode, setMobileViewMode] = useState("split"); // "split" | "map" | "dossier"
+      const [copiedCode, setCopiedCode] = useState(false);
       const [packets, setPackets] = useState([]);
       const [lastEventBadge, setLastEventBadge] = useState(null);
 
-      // Estado simulado do banco db.json (com os mesmos dados das capturas do sistema!)
       const [dbState, setDbState] = useState({
         usuarios: [
           { nome: "Administrador do Sistema", usuario: "admin", setor: "Administrador Geral" },
@@ -1608,7 +1600,6 @@
 
       const activeSector = SECTORS[activeIndex];
 
-      // Dispara pacote visual até a sala de servidores e mostra badge
       function triggerBackendEvent(roomOrigin, label) {
         const coords = {
           recepcao: { x: 220, y: 150 },
@@ -1624,7 +1615,6 @@
         setTimeout(() => setLastEventBadge(null), 3200);
       }
 
-      // Handlers interativos das telas
       function handleRegisterPatient({ nome, cpf, tipo }) {
         const novo = { id: Date.now(), nome, cpf, tipo, status: "triagem" };
         setDbState((prev) => ({ ...prev, pacientes: [novo, ...prev.pacientes] }));
@@ -1654,7 +1644,15 @@
         triggerBackendEvent("tv", `POST /tv/chamar → ${localTipo} ${localNumero}: ${paciente}`);
       }
 
-      // Modo Tour Guiado Automático
+      function handleCopyCode() {
+        const rawCode = activeSector.codeLines.map((l) => l.code).join("\n");
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(rawCode);
+          setCopiedCode(true);
+          setTimeout(() => setCopiedCode(false), 1800);
+        }
+      }
+
       useEffect(() => {
         if (!isTourPlaying) return;
         const timer = setInterval(() => {
@@ -1663,7 +1661,6 @@
         return () => clearInterval(timer);
       }, [isTourPlaying]);
 
-      // Navegação por teclado (Setas Esquerda/Direita)
       useEffect(() => {
         function onKeyDown(e) {
           if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
@@ -1674,25 +1671,58 @@
         return () => window.removeEventListener("keydown", onKeyDown);
       }, []);
 
+      // Classes responsivas para alternar Split / Mapa Cheio / Dossiê Cheio no celular
+      const mapHeightClass =
+        mobileViewMode === "map" ? "h-full" :
+        mobileViewMode === "dossier" ? "hidden lg:block" :
+        "h-[38%] sm:h-[42%] lg:h-full";
+
+      const dossierHeightClass =
+        mobileViewMode === "dossier" ? "h-full" :
+        mobileViewMode === "map" ? "hidden lg:flex" :
+        "h-[62%] sm:h-[58%] lg:h-full";
+
       return (
-        <div className="w-screen h-screen flex flex-col bg-[#0b1320] text-slate-100 overflow-hidden">
-          {/* BARRA SUPERIOR DE NAVEGAÇÃO */}
-          <header className="h-14 bg-[#0f172a] border-b border-slate-800 px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0 z-20">
-            {/* Marca do Projeto */}
-            <div className="flex items-center gap-2.5 shrink-0">
-              <SentinelaShield size={32} />
-              <div>
-                <div className="text-sm font-extrabold tracking-tight text-white leading-none">
-                  SENTINELA <span className="text-xs font-semibold text-sky-400">• Back-End 3D</span>
+        <div className="w-screen app-shell flex flex-col bg-[#0b1320] text-slate-100 overflow-hidden">
+          {/* CABEÇALHO ADAPTÁVEL PARA CELULAR (2 LINHAS NO MOBILE, 1 LINHA NO DESKTOP) */}
+          <header className="bg-[#0f172a] border-b border-slate-800 px-3 sm:px-4 py-2 lg:h-14 lg:py-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5 shrink-0 z-20">
+            {/* Linha 1: Marca + Botões de Ação */}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 shrink-0">
+                <SentinelaShield size={28} />
+                <div>
+                  <div className="text-xs sm:text-sm font-extrabold tracking-tight text-white leading-none">
+                    SENTINELA <span className="text-[11px] sm:text-xs font-semibold text-sky-400">• Back-End</span>
+                  </div>
+                  <div className="text-[9.5px] text-slate-400 mt-0.5 hidden sm:block">
+                    Sistema Hospitalar • Fluxo Clínico & API Node/Express
+                  </div>
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5 hidden md:block">
-                  Sistema Hospitalar • Fluxo Clínico & API Node/Express
-                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  onClick={() => setIsTourPlaying(!isTourPlaying)}
+                  className={`px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
+                    isTourPlaying
+                      ? "bg-emerald-600 text-white animate-pulse"
+                      : "bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30"
+                  }`}
+                >
+                  <span>{isTourPlaying ? "⏸ Pausar" : "▶ Tour"}</span>
+                </button>
+
+                <button
+                  onClick={() => setShowTeamModal(true)}
+                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] sm:text-xs font-semibold text-slate-200 cursor-pointer"
+                >
+                  👥 Equipe
+                </button>
               </div>
             </div>
 
-            {/* Etapas do Fluxo Hospitalar */}
-            <nav className="flex items-center gap-1 overflow-x-auto py-1">
+            {/* Linha 2 (no celular) / Centro (no desktop): Etapas com Scroll Horizontal Suave */}
+            <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
               {SECTORS.map((sec, idx) => {
                 const active = idx === activeIndex;
                 return (
@@ -1702,13 +1732,13 @@
                       setIsTourPlaying(false);
                       setActiveIndex(idx);
                     }}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-2.5 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
                       active
                         ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
-                        : "bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white"
+                        : "bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white"
                     }`}
                   >
-                    <span className={`text-[10px] font-mono-code px-1 rounded ${active ? "bg-blue-800 text-blue-100" : "bg-slate-700 text-slate-400"}`}>
+                    <span className={`text-[9.5px] font-mono-code px-1 rounded ${active ? "bg-blue-800 text-blue-100" : "bg-slate-700 text-slate-400"}`}>
                       {sec.step}
                     </span>
                     <span>{sec.shortTitle}</span>
@@ -1716,33 +1746,37 @@
                 );
               })}
             </nav>
-
-            {/* Botões Tour & Equipe */}
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={() => setIsTourPlaying(!isTourPlaying)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-                  isTourPlaying
-                    ? "bg-emerald-600 text-white animate-pulse"
-                    : "bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30"
-                }`}
-              >
-                <span>{isTourPlaying ? "⏸ Pausar Tour" : "▶ Tour Auto"}</span>
-              </button>
-
-              <button
-                onClick={() => setShowTeamModal(true)}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 cursor-pointer"
-              >
-                👥 Equipe
-              </button>
-            </div>
           </header>
 
-          {/* ÁREA PRINCIPAL DIVIDIDA: MAPA DO HOSPITAL (ESQUERDA) + DOSSIÊ DA TELA & CÓDIGO (DIREITA) */}
+          {/* BARRA DE MODO DE VISUALIZAÇÃO EXCLUSIVA PARA CELULAR (DIVIDIDO / SÓ MAPA / SÓ DOSSIÊ) */}
+          <div className="lg:hidden bg-slate-900/95 border-b border-slate-800 px-3 py-1 flex items-center justify-between text-[11px] shrink-0">
+            <span className="text-slate-400 font-medium">Modo de tela:</span>
+            <div className="flex items-center gap-1 bg-slate-800 p-0.5 rounded-lg border border-slate-700">
+              <button
+                onClick={() => setMobileViewMode("split")}
+                className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${mobileViewMode === "split" ? "bg-blue-600 text-white" : "text-slate-400"}`}
+              >
+                Dividido
+              </button>
+              <button
+                onClick={() => setMobileViewMode("map")}
+                className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${mobileViewMode === "map" ? "bg-blue-600 text-white" : "text-slate-400"}`}
+              >
+                🏥 Hospital
+              </button>
+              <button
+                onClick={() => setMobileViewMode("dossier")}
+                className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${mobileViewMode === "dossier" ? "bg-blue-600 text-white" : "text-slate-400"}`}
+              >
+                📋 Tela & Código
+              </button>
+            </div>
+          </div>
+
+          {/* ÁREA PRINCIPAL DIVIDIDA */}
           <main className="flex-1 flex flex-col lg:flex-row overflow-hidden">
-            {/* LADO ESQUERDO: MUNDO HOSPITALAR ANIMADO */}
-            <div className="w-full lg:w-[56%] h-[44%] lg:h-full relative border-b lg:border-b-0 lg:border-r border-slate-800">
+            {/* MUNDO HOSPITALAR ANIMADO */}
+            <div className={`w-full lg:w-[55%] ${mapHeightClass} relative border-b lg:border-b-0 lg:border-r border-slate-800`}>
               <HospitalPixelWorld
                 activeSector={activeSector}
                 onSelectRoom={(idx) => {
@@ -1754,36 +1788,36 @@
               />
             </div>
 
-            {/* LADO DIREITO: DOSSIÊ DO SETOR (TELA REAL + EXPLICAÇÃO + CÓDIGO BACK-END) */}
-            <aside className="w-full lg:w-[44%] h-[56%] lg:h-full bg-[#0f172a] flex flex-col overflow-hidden">
+            {/* DOSSIÊ DO SETOR (TELA REAL + EXPLICAÇÃO + CÓDIGO BACK-END) */}
+            <aside className={`w-full lg:w-[45%] ${dossierHeightClass} bg-[#0f172a] flex flex-col overflow-hidden`}>
               {/* Cabeçalho do Dossiê */}
-              <div className="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
-                <div>
-                  <div className="flex items-center gap-2">
+              <div className="px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <span
                       className="px-2 py-0.5 rounded text-[10px] font-mono-code font-bold text-white"
                       style={{ backgroundColor: activeSector.badgeColor }}
                     >
                       {activeSector.endpoint}
                     </span>
-                    <span className="text-[11px] font-mono-code text-slate-400">{activeSector.file}</span>
+                    <span className="text-[10.5px] font-mono-code text-slate-400 truncate">{activeSector.file}</span>
                   </div>
-                  <h2 className="text-base font-extrabold text-white mt-1">{activeSector.title}</h2>
+                  <h2 className="text-sm sm:text-base font-extrabold text-white mt-0.5 truncate">{activeSector.title}</h2>
                 </div>
 
                 {/* Alternador Dossiê vs db.json ao vivo */}
                 <div className="flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 shrink-0">
                   <button
                     onClick={() => setDossierTab("tela_codigo")}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition ${
+                    className={`px-2 py-1 rounded-md text-[10.5px] font-semibold cursor-pointer transition ${
                       dossierTab === "tela_codigo" ? "bg-blue-600 text-white" : "text-slate-400 hover:text-white"
                     }`}
                   >
-                    Dossiê & Código
+                    Dossiê
                   </button>
                   <button
                     onClick={() => setDossierTab("db_json")}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-mono-code font-semibold cursor-pointer transition ${
+                    className={`px-2 py-1 rounded-md text-[10.5px] font-mono-code font-semibold cursor-pointer transition ${
                       dossierTab === "db_json" ? "bg-teal-600 text-white" : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -1793,18 +1827,18 @@
               </div>
 
               {/* Conteúdo Rolável do Dossiê */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3.5">
                 {dossierTab === "tela_codigo" ? (
                   <>
                     {/* 1. TELA CORRESPONDENTE AO SETOR */}
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-sky-400">
-                          1. Tela em Uso no Setor (Interativa)
+                        <span className="text-[10.5px] font-bold uppercase tracking-wider text-sky-400">
+                          1. Tela em Uso no Setor
                         </span>
                         <button
                           onClick={() => setExpandedScreenModal(true)}
-                          className="text-[11px] text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded border border-slate-700 cursor-pointer"
+                          className="text-[10.5px] text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded border border-slate-700 cursor-pointer"
                         >
                           ⛶ Ampliar Tela
                         </button>
@@ -1822,16 +1856,16 @@
                     </div>
 
                     {/* 2. BREVE EXPLICAÇÃO DAS FUNÇÕES POR TRÁS DA TELA */}
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">
+                    <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-3 sm:p-3.5">
+                      <div className="text-[10.5px] font-bold uppercase tracking-wider text-amber-400 mb-1">
                         2. Como o Back-End faz essa tela funcionar
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed mb-2.5">
+                      <p className="text-xs text-slate-300 leading-relaxed mb-2">
                         {activeSector.summary}
                       </p>
                       <ul className="space-y-1.5">
                         {activeSector.howItWorks.map((item, i) => (
-                          <li key={i} className="text-xs text-slate-300 flex items-start gap-2">
+                          <li key={i} className="text-[11.5px] sm:text-xs text-slate-300 flex items-start gap-2">
                             <span className="text-teal-400 font-bold mt-0.5">▸</span>
                             <span>{item}</span>
                           </li>
@@ -1841,22 +1875,27 @@
 
                     {/* 3. LINHAS EXATAS DO CÓDIGO BACK-END */}
                     <div className="bg-[#090e1a] border border-slate-800 rounded-xl overflow-hidden">
-                      <div className="px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                          <span className="ml-2 text-[11px] font-mono-code text-slate-400">
-                            {activeSector.file} — {activeSector.endpoint}
+                      <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                          <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                          <span className="ml-1 text-[10.5px] font-mono-code text-slate-400 truncate">
+                            {activeSector.file}
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono-code text-teal-400">Node.js + Express</span>
+                        <button
+                          onClick={handleCopyCode}
+                          className="text-[10px] font-mono-code px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 cursor-pointer shrink-0"
+                        >
+                          {copiedCode ? "✓ Copiado" : "Copiar"}
+                        </button>
                       </div>
 
-                      <div className="p-3 overflow-x-auto font-mono-code text-[11.5px] leading-relaxed">
+                      <div className="p-2.5 sm:p-3 overflow-x-auto font-mono-code text-[11px] sm:text-[11.5px] leading-relaxed">
                         {activeSector.codeLines.map((line) => (
                           <div key={line.num} className="flex hover:bg-slate-800/40 px-1 rounded">
-                            <span className="w-7 text-slate-600 select-none shrink-0 text-right pr-3">
+                            <span className="w-6 text-slate-600 select-none shrink-0 text-right pr-2.5">
                               {line.num}
                             </span>
                             <pre className="text-sky-100 whitespace-pre">{line.code}</pre>
@@ -1867,14 +1906,14 @@
                   </>
                 ) : (
                   /* ABA DB.JSON AO VIVO */
-                  <div className="bg-[#090e1a] border border-slate-800 rounded-xl p-3.5">
+                  <div className="bg-[#090e1a] border border-slate-800 rounded-xl p-3">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-mono-code font-bold text-teal-400">
-                        backend/db.json (Persistência em Tempo Real)
+                        backend/db.json (Ao Vivo)
                       </span>
-                      <span className="text-[10px] text-slate-400">Atualizado via writeDB(db)</span>
+                      <span className="text-[10px] text-slate-400">writeDB(db)</span>
                     </div>
-                    <pre className="text-[11px] font-mono-code text-emerald-300 overflow-x-auto leading-relaxed">
+                    <pre className="text-[10.5px] sm:text-[11px] font-mono-code text-emerald-300 overflow-x-auto leading-relaxed">
                       {JSON.stringify(dbState, null, 2)}
                     </pre>
                   </div>
@@ -1882,21 +1921,21 @@
               </div>
 
               {/* Rodapé de Navegação Rápida do Dossiê */}
-              <div className="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex items-center justify-between shrink-0">
+              <div className="px-3.5 py-2 bg-slate-900 border-t border-slate-800 flex items-center justify-between shrink-0">
                 <button
                   onClick={() => setActiveIndex((prev) => (prev - 1 + SECTORS.length) % SECTORS.length)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer"
                 >
-                  ← Setor Anterior
+                  ← Anterior
                 </button>
                 <span className="text-[11px] font-mono-code text-slate-400">
-                  Etapa {activeIndex + 1} de {SECTORS.length}
+                  {activeIndex + 1} / {SECTORS.length}
                 </span>
                 <button
                   onClick={() => setActiveIndex((prev) => (prev + 1) % SECTORS.length)}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white cursor-pointer"
                 >
-                  Próximo Setor →
+                  Próximo →
                 </button>
               </div>
             </aside>
@@ -1906,19 +1945,19 @@
           {expandedScreenModal && (
             <div
               onClick={() => setExpandedScreenModal(false)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+              className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow-2xl"
+                className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl p-3.5 sm:p-4 shadow-2xl"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="text-sm font-bold text-white">
-                    Visualização Ampliada — {activeSector.title} ({activeSector.endpoint})
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="text-xs sm:text-sm font-bold text-white truncate">
+                    {activeSector.title} ({activeSector.endpoint})
                   </div>
                   <button
                     onClick={() => setExpandedScreenModal(false)}
-                    className="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer shrink-0"
                   >
                     ✕ Fechar
                   </button>
@@ -1940,17 +1979,17 @@
           {showTeamModal && (
             <div
               onClick={() => setShowTeamModal(false)}
-              className="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+              className="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-5 shadow-2xl"
+                className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl p-4 sm:p-5 shadow-2xl"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2.5">
-                    <SentinelaShield size={34} />
+                    <SentinelaShield size={32} />
                     <div>
-                      <h3 className="text-base font-extrabold text-white">Sentinela — Sistema Hospitalar</h3>
+                      <h3 className="text-sm sm:text-base font-extrabold text-white">Sentinela — Sistema Hospitalar</h3>
                       <p className="text-xs text-slate-400">Integrantes do Projeto</p>
                     </div>
                   </div>
@@ -1962,7 +2001,7 @@
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 mb-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
                   {TEAM_MEMBERS.map((m, i) => (
                     <div key={i} className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
                       <div className="text-xs font-bold text-white">{m.name}</div>
